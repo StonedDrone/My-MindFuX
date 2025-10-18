@@ -179,6 +179,7 @@ function App() {
                 links={links}
                 onNodeDrag={handleNodeDrag}
                 onNodeClick={handleNodeClick}
+                onUpdateNode={handleUpdateNode}
                 selectedNodeId={selectedNode?.id || null}
                 linkingNodeId={linkingState.sourceId}
                 isEditMode={isEditMode}

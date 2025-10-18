@@ -7,6 +7,7 @@ interface MindMapProps {
     links: Link[];
     onNodeDrag: (id: string, x: number, y: number) => void;
     onNodeClick: (node: Node) => void;
+    onUpdateNode: (node: Node) => void;
     selectedNodeId: string | null;
     linkingNodeId: string | null;
     isEditMode: boolean;
@@ -14,7 +15,7 @@ interface MindMapProps {
 
 const NODE_HEADER_HEIGHT = 20;
 
-export const MindMap: React.FC<MindMapProps> = ({ nodes, links, onNodeDrag, onNodeClick, selectedNodeId, linkingNodeId, isEditMode }) => {
+export const MindMap: React.FC<MindMapProps> = ({ nodes, links, onNodeDrag, onNodeClick, onUpdateNode, selectedNodeId, linkingNodeId, isEditMode }) => {
     const [draggingNode, setDraggingNode] = React.useState<{ id: string, x: number, y: number } | null>(null);
 
     const handleMouseDown = (e: React.MouseEvent<SVGRectElement, MouseEvent>, node: Node) => {
@@ -128,17 +129,37 @@ export const MindMap: React.FC<MindMapProps> = ({ nodes, links, onNodeDrag, onNo
                         className={isEditMode ? 'cursor-move' : 'cursor-default'}
                     />
                      <foreignObject x="5" y={NODE_HEADER_HEIGHT + 5} width={node.width - 10} height={node.height - NODE_HEADER_HEIGHT - 35}>
-                        {/* FIX: The 'xmlns' attribute is required for HTML within a SVG foreignObject, but is not supported in React's standard JSX typings for a div. Using React.createElement allows setting this attribute without causing a TypeScript error. */}
                         {React.createElement('div', {
                             xmlns: "http://www.w3.org/1999/xhtml",
                             style: {
-                                fontSize: `${node.fontSize}px`,
+                                height: '100%',
+                                width: '100%',
+                            },
+                        }, isEditMode ? (
+                            <textarea
+                                value={node.text}
+                                onChange={(e) => onUpdateNode({ ...node, text: e.target.value })}
+                                onMouseDown={e => e.stopPropagation()}
+                                onClick={e => e.stopPropagation()}
+                                className="w-full h-full p-0 bg-transparent border-none resize-none focus:outline-none"
+                                style={{ 
+                                    fontSize: `${node.fontSize}px`, 
+                                    color: 'white',
+                                    overflowWrap: 'break-word',
+                                    wordWrap: 'break-word',
+                                }}
+                            />
+                        ) : (
+                            <div style={{ 
+                                fontSize: `${node.fontSize}px`, 
                                 color: 'white',
                                 overflowWrap: 'break-word',
                                 wordWrap: 'break-word',
                                 height: '100%'
-                            },
-                        }, node.text)}
+                            }}>
+                                {node.text}
+                            </div>
+                        ))}
                     </foreignObject>
                     
                     {(() => {
