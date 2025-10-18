@@ -1,0 +1,5 @@
+{
+  "name": "Copy of MindFuX",
+  "description": "MindFuX is a single-page web application that allows users to create, view, and share interactive and nested mind maps. Users can visually create, edit, and connect nodes, adding rich content like text, links, and images. The application features autosaving to local storage, and options to export or import mind maps as JSON or PNG files.",
+  "requestFramePermissions": []
+}
